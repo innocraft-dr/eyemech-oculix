@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="oculix-token" content="{{ token }}">
+  <title>Oculix · EyeMech</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='robot-controls.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='robot-speeds.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='servo-live.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='power.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='voice.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="/" aria-label="Oculix — strona główna"><span class="brand-eye"><i></i></span>oculix<span class="brand-dot">.</span></a>
+      <div class="header-right"><button id="advanced-toggle" aria-expanded="false" aria-controls="advanced-panel">Tryb zaawansowany</button><button id="power-off" class="danger" aria-haspopup="dialog" aria-controls="power-dialog" title="Wyłącz Raspberry Pi" disabled>⏻ Power off</button><span class="pill" id="connection">Łączenie…</span><span class="eyemech">EYEMECH ε3.2</span></div>
+    </header>
+    <section class="intro">
+      <div><p class="eyebrow">RASPBERRY PI 4B · ROBOT VISION</p><h1>Świat w zasięgu wzroku.</h1><p class="subtle">Obraz na żywo, wykrywanie twarzy i ruch oczu w jednym miejscu.</p></div>
+      <div class="simulation"><span class="amber-dot"></span><div><strong id="hardware-banner">Podgląd · serwa wyłączone</strong><small>Ruch po poleceniu z panelu.</small></div></div>
+    </section>
+
+    <section id="advanced-panel" hidden aria-label="Zaawansowana kalibracja serw">
+      <div class="advanced-heading"><div><p class="eyebrow">STEROWANIE SERWAMI</p><h2>Przesuń suwak. Serwo podąży.</h2><p class="subtle">Wybierz serwo, ustaw zakres i zapisz go w robocie.</p></div><button id="adv-stop" class="danger">■ Stop — wyłącz serwa</button></div>
+      <div id="adv-error" class="advanced-warning" role="alert" hidden></div>
+      <div class="advanced-grid">
+        <section class="card advanced-manual">
+          <div class="card-heading"><h2>Sterowanie na żywo</h2><span id="adv-status" class="small-label">GOTOWE</span></div>
+          <div class="advanced-body">
+            <label for="adv-channel">Serwo / kanał na płytce</label><select id="adv-channel"></select>
+            <p class="subtle" id="adv-role">—</p>
+            <label for="adv-target" class="live-position-label">Pozycja <output id="adv-target-value">90°</output></label>
+            <input type="range" id="adv-target" min="45" max="135" value="90" step="1">
+            <div class="live-position-row"><input type="number" id="adv-target-number" min="45" max="135" value="90" step="1" aria-label="Pozycja w stopniach"><span>Wysłano: <strong id="adv-angle">—</strong></span><span class="pill" id="adv-pwm">PWM: wyłączone</span></div>
+            <label for="adv-speed" class="speed-label">Prędkość ruchu <output id="adv-speed-value">30°/s</output></label>
+            <input type="range" id="adv-speed" min="5" max="360" value="30" step="1">
+            <p class="advanced-note speed-note">5°/s — wolno · 360°/s — szybko. To tempo zmian zadawanej pozycji; fizyczna prędkość zależy też od serwa, zasilania i mechanizmu. „Zapisz do robota” zachowuje ustawienie.</p>
+            <div class="point-fields range-fields">
+              <label>Minimum (°)<input type="number" id="adv-min" min="0" max="179" step="1"><button data-mark="min" class="quiet">Bieżąca → minimum</button></label>
+              <label>Maksimum (°)<input type="number" id="adv-max" min="1" max="180" step="1"><button data-mark="max" class="quiet">Bieżąca → maksimum</button></label>
+            </div>
+            <p id="adv-range-error" class="range-error" role="alert" hidden>Wpisz zakres 0–180°, w którym minimum jest mniejsze od maksimum.</p>
+            <div class="live-actions"><button id="adv-go-min">Jedź do min</button><button id="adv-go-max">Jedź do max</button><button id="adv-test">Test min ↔ max</button></div>
+            <p class="advanced-note">Suwak porusza serwem od razu. Zmiana min/max działa bez zapisywania i zatrzymuje trwający ruch. Pierwsze polecenie ustawi wskazany kąt — dobierz zakres do mechanizmu.</p>
+            <p class="advanced-note">Po dojściu do pozycji serwo zostaje zwolnione po 1 s. Test porusza nim ciągle między min i max, dopóki go nie zatrzymasz lub nie opuścisz panelu.</p>
+          </div>
+        </section>
+        <div class="advanced-settings-column">
+          <section class="card advanced-camera"><div class="card-heading"><h2>Widok z oka</h2><span class="small-label">NA ŻYWO</span></div><img id="adv-video" alt="Podgląd kamery podczas kalibracji"></section>
+          <details class="card servo-details" id="adv-points-panel">
+            <summary id="adv-points-title">Zero, powieki i kierunek</summary>
+            <div class="advanced-body">
+              <div class="point-fields">
+                <label id="adv-zero-field">Na wprost (zero)<input type="number" id="adv-point-zero" min="0" max="180" step="1"><button data-mark="zero" class="quiet">Z bieżącej</button></label>
+                <label id="adv-open-field">Otwarta (°)<input type="number" id="adv-open" min="0" max="180" step="1"><button data-mark="open" class="quiet">To jest otwarcie</button></label>
+                <label id="adv-closed-field">Zamknięta (°)<input type="number" id="adv-closed" min="0" max="180" step="1"><button data-mark="closed" class="quiet">To jest zamknięcie</button></label>
+              </div>
+              <label class="check"><input type="checkbox" id="adv-inverted"><span id="adv-direction-label">Odwróć kierunek suwaka</span></label>
+              <button id="adv-zero">Jedź do zera</button>
+              <p class="advanced-note" id="adv-points-help">Ustaw punkty i zapisz je do robota.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="advanced-save"><span id="adv-dirty">Ustawienia wczytane</span><div><button id="adv-reload">Wczytaj zapisane</button><button class="primary" id="adv-save">Zapisz do robota</button></div></div>
+      <details class="card advanced-mapping servo-details"><summary>Przypisanie serw do elementów robota</summary><div class="mapping-grid" id="adv-mapping"></div><p class="advanced-note">Każdy element musi mieć osobny kanał. Możesz zamienić przypisania i zapisać je jednocześnie.</p></details>
+      <p class="advanced-note">Zapis zatrzymuje ruch i zachowuje ustawienia po ponownym włączeniu robota. Stop wyłącza PWM; przy napieraniu serwa odłącz jego zasilanie.</p>
+    </section>
+
+    <div class="layout">
+      <section class="card camera-card">
+        <div class="card-heading"><h2><span class="live-dot" id="camera-dot"></span>Widok z oka</h2><span id="resolution">— × —</span></div>
+        <div class="video-stage">
+          <img id="video" src="/video" alt="Obraz na żywo z kamery USB w oku robota">
+          <div class="video-message" id="video-message">Oczekiwanie na kamerę…</div>
+          <span class="video-badge" id="face-badge">SZUKAM TWARZY</span>
+        </div>
+        <div class="camera-footer"><span>Największa twarz jest celem śledzenia.</span><div><button class="quiet" id="rotate">Obróć 90°</button><button class="quiet" id="mirror">Odbicie</button></div></div>
+      </section>
+
+      <aside class="card controls">
+        <div class="card-heading"><h2>Sterowanie oczami</h2><span class="small-label">ROBOT · I²C</span></div>
+        <div class="eyes" aria-label="Wirtualny podgląd spojrzenia"><div class="eye"><div class="iris"><i></i></div></div><div class="eye"><div class="iris"><i></i></div></div></div>
+        <div class="mode-switch" role="group" aria-label="Tryb pracy">
+          <button data-mode="preview" class="selected">Podgląd / Stop</button><button data-mode="tracking">Śledzenie</button><button data-mode="manual">Ręczne</button>
+        </div>
+        <p class="mode-description" id="mode-description">Kamera obserwuje otoczenie. Ręczne i Śledzenie sterują serwami według zapisanego profilu.</p>
+        <label class="slider-label" for="gaze-x">Lewo / prawo <output id="value-x">90°</output></label>
+        <input id="gaze-x" type="range" min="30" max="150" value="90" step="1">
+        <label class="slider-label" for="gaze-y">Góra / dół <output id="value-y">90°</output></label>
+        <input id="gaze-y" type="range" min="50" max="130" value="90" step="1">
+        <div class="action-row"><button id="center">Na wprost</button><button id="blink">Mrugnij</button><button class="stop" id="stop">Zatrzymaj</button></div>
+        <div class="main-speeds">
+          <label class="slider-label" for="main-speed-eyes">Prędkość oczu <output id="main-speed-eyes-value">—</output></label>
+          <input id="main-speed-eyes" type="range" min="5" max="360" value="30" step="1" disabled>
+          <label class="slider-label" for="main-speed-lids">Prędkość powiek / mrugania <output id="main-speed-lids-value">—</output></label>
+          <input id="main-speed-lids" type="range" min="5" max="360" value="30" step="1" disabled>
+          <p class="control-note">5°/s — wolno · 360°/s — szybko. To tempo zmian zadawanej pozycji; fizyczna prędkość zależy też od serwa i mechanizmu. Pierwszy suwak ustawia oczy, drugi powieki.</p>
+          <p class="control-note" id="main-speed-note" role="status">Zmiana działa podczas ruchu i zapisuje się automatycznie.</p>
+        </div>
+        <p class="control-note" id="main-control-note">Oczekiwanie na stan sterownika.</p>
+        <p class="control-note calibration-note" id="main-calibration-note" hidden></p>
+      </aside>
+    </div>
+
+    <section class="card voice-card" aria-label="Rozmowa z robotem">
+      <div class="card-heading"><h2>Porozmawiaj z Oculix</h2><span id="voice-state" role="status">Łączenie…</span></div>
+      <div class="voice-body">
+        <p class="subtle" id="voice-help">Podejdź i zacznij mówić. Robot sam wykryje koniec pytania, odpowie i wróci do nasłuchu. Możesz też wpisać pytanie.</p>
+        <p class="subtle" id="voice-policy"></p>
+        <div class="mic-monitor" aria-label="Poziom sygnału z mikrofonu">
+          <div class="mic-monitor-heading"><span>Sygnał mikrofonu</span><output id="voice-input-level">0%</output></div>
+          <div class="mic-meter" role="meter" aria-label="Poziom wejścia mikrofonu" aria-valuemin="0" aria-valuemax="100"><i id="voice-input-bar"></i></div>
+          <p id="voice-audio-status" class="subtle" role="status">Uruchamianie nasłuchu…</p>
+        </div>
+        <label for="voice-provider">Model odpowiedzi</label>
+        <select id="voice-provider" disabled><option value="local">Model lokalny</option></select>
+        <p class="subtle">Zmiana modelu czyści historię rozmowy. Pytania wysłane do opcji online opuszczają sieć lokalną; klucz API nie jest dostępny w panelu.</p>
+        <div class="voice-location">
+          <label for="voice-location">Lokalizacja robota</label>
+          <div class="voice-location-row"><input id="voice-location" type="text" maxlength="120" placeholder="np. Opole, Polska" disabled><button id="voice-location-save" type="button" disabled>Zapisz</button></div>
+          <p class="subtle">Robot używa tej nazwy także do sprawdzania pogody. W pytaniu możesz podać inne miasto, np. „Jaka pogoda jutro w Krakowie?”.</p>
+        </div>
+        <label class="check"><input id="voice-greetings" type="checkbox" disabled>Zapraszaj nowe osoby do rozmowy podczas włączonego nasłuchu</label>
+        <p class="subtle">Robot czeka na stabilną, frontalną twarz i oznaki patrzenia w jego stronę przez około 3 sekundy. Krótkie przejście przed kamerą nie uruchamia powitania. Robot nie rozpoznaje tożsamości.</p>
+        <div class="voice-actions">
+          <button id="voice-start" class="primary" disabled>Wznów nasłuch</button>
+          <button id="voice-stop" class="danger" disabled>■ Stop głosu</button>
+        </div>
+        <form id="voice-form">
+          <label for="voice-question">Twoje pytanie</label>
+          <div class="voice-input"><textarea id="voice-question" maxlength="1000" rows="2" placeholder="O co chcesz zapytać?" required></textarea><button id="voice-send" type="submit" disabled>Zapytaj</button></div>
+          <label class="check"><input id="voice-speak" type="checkbox" checked>Odczytaj odpowiedź przez głośnik robota</label>
+        </form>
+        <p id="voice-error" class="range-error" role="alert" hidden></p>
+        <p id="voice-attention" class="subtle"></p>
+        <p id="voice-greeting" class="subtle"></p>
+        <p id="voice-timing" class="subtle"></p>
+        <div id="voice-conversation" class="voice-conversation" role="log" aria-label="Historia rozmowy" aria-live="polite"></div>
+        <div id="voice-sources" class="voice-sources" aria-label="Źródła ostatniej odpowiedzi"></div>
+        <details class="voice-settings"><summary>Dźwięk i połączenie</summary>
+          <p id="voice-model" class="subtle"></p><p id="voice-devices" class="subtle">Sprawdź połączenie, aby odczytać urządzenia audio.</p>
+          <div class="voice-volume">
+            <label class="slider-label" for="voice-volume">Głośność robota <output id="voice-volume-value">65%</output></label>
+            <input id="voice-volume" type="range" min="0" max="100" value="65" step="5" disabled>
+            <p class="subtle">Ustawienie obejmuje odpowiedzi, powitania i test głośnika oraz zapisuje się automatycznie.</p>
+          </div>
+          <div class="voice-actions"><button id="voice-check" disabled>Sprawdź połączenie</button><button id="voice-test" disabled>Test głośnika</button><button id="voice-clear" disabled>Nowa rozmowa</button></div>
+        </details>
+        <p class="voice-note">Dwa rosnące tony oznaczają gotowość do słuchania. Krótszy sygnał potwierdza zapisanie pytania, a spokojny dźwięk powtarzany podczas oczekiwania oznacza przygotowywanie odpowiedzi. Nasłuch działa do „Stop głosu”, także po zamknięciu panelu. Mikrofon jest wstrzymany podczas odpowiedzi. Pogoda korzysta z Open‑Meteo; polecenia „wyszukaj…” i „poszukaj informacji…” korzystają z polskiej Wikipedii.</p>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Parametry pracy">
+      <div class="metric"><span>Kamera USB</span><strong id="capture-fps">—<small> FPS</small></strong><p id="camera-device">/dev/video0</p></div>
+      <div class="metric"><span>Analiza obrazu</span><strong id="vision-fps">—<small> FPS</small></strong><p>Detekcja lokalna · OpenCV</p></div>
+      <div class="metric"><span>Wykryte twarze</span><strong id="face-count">—</strong><p id="face-state">Oczekiwanie na obraz</p></div>
+      <div class="metric"><span>Sterowanie robotem</span><strong class="text-metric" id="backend-label">Serwa wyłączone</strong><p id="backend-note">Zapisany profil kalibracji</p></div>
+    </section>
+
+    <section class="card channels-card">
+      <div class="card-heading"><h2>Sześć serw, jedno spojrzenie</h2><span class="small-label">AKTUALNA MAPA ELEMENTÓW</span></div>
+      <div class="channels" id="channels"></div>
+      <p class="channel-note">Sterowanie używa zapisanych przypisań, zakresów, punktów i prędkości. Kąty są zadawane przez program; serwa nie raportują rzeczywistego położenia.</p>
+    </section>
+    <footer><span>Oculix <span class="version">v{{ version }}</span></span><span id="uptime">Uruchamianie…</span><span>Obraz przetwarzany na Raspberry Pi</span></footer>
+  </main>
+  <dialog id="power-dialog" aria-labelledby="power-title" aria-describedby="power-description">
+    <h2 id="power-title">Wyłączyć Raspberry Pi?</h2>
+    <div id="power-description">
+      <p>Aplikacja wyłączy PWM serw i zamknie system. Panel oraz kamera przestaną być dostępne.</p>
+      <p>Niezapisane zmiany kalibracji zostaną utracone. Zewnętrzny zasilacz serw pozostanie włączony.</p>
+    </div>
+    <p id="power-progress" role="status" hidden></p>
+    <p id="power-error" role="alert" hidden></p>
+    <div class="power-actions"><button id="power-cancel" autofocus>Anuluj</button><button id="power-confirm" class="danger">Wyłącz Raspberry Pi</button></div>
+  </dialog>
+  <div id="toast" role="alert" hidden></div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "mechanism_height_user_mm": 65,
+  "pcb_size_user_mm": [
+    64,
+    28
+  ],
+  "wall_mm": 3,
+  "frame_raise_mm": 3,
+  "split_z_mm": 14,
+  "seam_gap_mm": 0.3,
+  "board_center_xy_mm": [
+    0,
+    82
+  ],
+  "board_standoff_min_mm": 5,
+  "front_opening_clear_at_midheight_mm": 156.72,
+  "front_opening_height_mm": 71,
+  "i2c_design_target_cm": [
+    20,
+    50
+  ]
+}

@@ -1,0 +1,59 @@
+EyeMech ε3.2 — obudowa V3, ustalenia 2026-10-15
+
+STATUS: model V3 wykonany; trzy pliki *-PRINT.stl oraz instrukcja INSTRUKCJA.txt.
+Ten plik zapisuje wymagania, a nie zastępuje modelu CAD.
+Wizualizacja head-concept-v2.png była zbyt skomplikowana i służy już tylko
+jako inspiracja stylistyczna. Nie jest końcową obudową ani podstawą wymiarowania.
+
+POTWIERDZONE PRZEZ UŻYTKOWNIKA
+- Nowoczesna, wyraźnie robotyczna forma; prostsza od wizualizacji V2.
+- Głowa nieruchoma, bez mechanizmu obrotu.
+- Sterownik serw może znajdować się wewnątrz głowy.
+- Raspberry Pi będzie najwyżej obok stojaka Genesis Thulium 350D.
+- Płytka określona przez użytkownika jako 16-kanałowy PCA9685 jest aktualnym
+  urządzeniem, nie planowaną zamianą dotychczasowego sterownika.
+- Końcowy wynik ma być rzeczywistym modelem obudowy przygotowanym do druku,
+  dopasowanym do złożonego EyeMech, a nie wyłącznie ilustracją.
+
+KIERUNEK KONSTRUKCJI
+- Trzy główne części: dolny nośnik, maska przednia oraz zdejmowana osłona
+  obejmująca górę, boki i tył. Taki podział upraszcza druk i dostęp serwisowy.
+- Otwór przedni uwzględniający ruch oczu, powiek i wystającą kamerę.
+- Miejsce na sterownik, złącza serw i łagodne wyprowadzenie przewodów.
+- Wyjście przewodów z tyłu przy szyi, z odciążeniem mechanicznym kabla.
+- Serwis serw i elektroniki przez zdejmowany tył.
+- Zachować dostęp do czterech śrub mocowania i szczelin zatrzasków ramy.
+- Adapter V2 pozostaje osobnym prototypem do przymiarki; obudowa nie wymaga
+  napędzanego przegubu między ramą a statywem.
+
+POMIARY JUŻ ZNANE Z ORYGINALNEGO MODELU
+Rama: 145,400 × 95,000 × 15,891 mm.
+Cztery pionowe otwory: Ø4,500 mm, rozstaw 47,000 × 57,214 mm.
+Grubość materiału przy otworach: 4,800 mm.
+Źródło i wyniki analizy: ../v2/geometry-verification.json.
+
+WYMIARY POTWIERDZONE PRZEZ UŻYTKOWNIKA W TYM WĄTKU
+- Wysokość złożonego mechanizmu od spodu ramy: około 65 mm.
+- Rzeczywista płytka sterownika: około 64 × 28 mm.
+Do finalnego dopasowania trzeba również uwzględnić złącza, przewody oraz
+zakres ruchu. Rozmieszczenie części na stołach drukarki w plikach 3MF
+nie definiuje zewnętrznego obrysu gotowego złożenia.
+
+POŁĄCZENIE I2C
+Założenie robocze: możliwie krótki przewód, cel 20–30 cm; jeśli prowadzenie
+przy statywie wymaga 30–50 cm, sprawdzić komunikację przy 100 kHz podczas
+ruchu wszystkich serw. Są to cele projektowe, nie gwarantowane limity I2C.
+Dokładną długość dobrać do ułożenia Raspberry Pi i wysokości statywu.
+Podstawowe ograniczenia: pojemność magistrali, rezystory podciągające,
+czas narastania sygnałów i zakłócenia. Prąd serw prowadzić oddzielnymi
+przewodami zasilającymi, przy wspólnej masie sygnałowej.
+Źródło: https://cache.nxp.com/docs/en/user-guide/UM10204.pdf
+
+ROZBIEŻNOŚĆ W IDENTYFIKACJI PŁYTKI
+Użytkownik podaje PCA9685. Lokalny oculix_robot/calibrate.py używa klasy
+LU9685 i rzeczywistych poleceń tego protokołu pod adresem 0x00:
+[kanał, kąt], [kanał, 0xFF], [0xFC, 0x00, 50]. README opisuje wcześniejszą
+odpowiedź na FF FF i test pojedynczego serwa. Sam zapis w dokumentacji
+nie rozstrzyga oznaczenia fizycznej płytki. Zweryfikować nadruk na płytce
+lub układzie przed doborem jej modelu i zmianami oprogramowania.
+Nie zmieniono sterownika aplikacji, połączeń ani konfiguracji Raspberry Pi.

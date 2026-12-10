@@ -1,0 +1,112 @@
+EYEMECH ε3.2 — ZAOKRĄGLONY PRZÓD V4
+16.10.2026 | MODEL DO DRUKU I PRZYMIARKI
+
+CO ZMIENIONO
+
+Zamiast pojedynczego dużego okna są dwa okrągłe otwory otaczające oczy,
+z zaokrąglonymi krawędziami i mostkiem pośrodku. Przód ma owalny obrys,
+zaokrąglony podbródek i przestrzenne przejście do osłony V3.
+Wszystkie zdjęcia podglądowe wykonano z wyeksportowanej geometrii STL.
+Pokazane oczy i powieki pochodzą z oryginalnych części; kolorowe źrenice
+są tylko oznaczeniami w podglądzie, nie częściami do druku.
+
+PLIKI DO DRUKU
+
+00-eye-fit-gauge-PRINT.stl — cienki sprawdzian, 3 mm przedniej części maski.
+01-carrier-PRINT.stl — nośnik V4 z wolnym miejscem pod powiekami i cięgnami.
+02-hood-PRINT.stl — górna osłona, identyczna bajtowo z plikiem V3.
+03-eye-mask-PRINT.stl — nowa przestrzenna maska V4.
+
+Jeśli V3 jest już wydrukowana, zachowaj górną osłonę i adapter statywu.
+Wymień maskę i dolny nośnik. Nie pozostawiaj starej dolnej listwy V3
+bez przymiarki: analiza pozycji odniesienia wykazała potrzebę dodatkowego
+miejsca przy dolnych powiekach i cięgnach. Usunięto też odłączony fragment
+przedniej listwy, który po wykonaniu wybrań nie pełnił funkcji konstrukcyjnej.
+Otwory mocowania ramy, mocowanie osłony i obszar sterownika zachowano.
+
+WYMIARY I POŁOŻENIE OCZU
+
+Otwory maski: minimalna średnica 48 mm, przy wejściu łagodne poszerzenie.
+Rozstaw osi: 75 mm, X=±37,5 mm.
+Współrzędne odnoszą się do środka czterech otworów montażowych podstawy.
+Oś oczu w odtworzonej pozycji źródłowej ma Z=22,091 mm w obudowie,
+czyli około 19,091 mm nad spodem ramy umieszczonej na nośniku 3 mm.
+Oś Y=-60,904 mm; przednia płaszczyzna maski Y=-84 mm.
+Nie wyznaczano wysokości osi przez podzielenie zgłoszonych 65 mm na pół.
+
+Rozstaw oraz pozycję odniesienia odtworzono z geometrii i metadanych
+source_offset części EyeAdaptor, oczu, powiek oraz ramy w oryginalnym
+pliku EyeMech ε3.2 MG90s - A.3mf. Dane zachowują odniesienia do źródeł ε3.1.
+Pozwala to sprawdzić statyczne dopasowanie, ale nie dowodzi zgodności
+wszystkich położeń z indywidualnym montażem, kamerą i kalibracją serw.
+W razie różnicy położenia na rzeczywistym mechanizmie poprawić pozycje
+otworów w modelu, zamiast zmieniać kalibrację serw, żeby trafić w maskę.
+
+Maska ma około 180 × 99 × 25,7 mm (szerokość × wysokość × głębokość).
+Pełna obudowa V4 ma około 180 × 189 × 99 mm, bez adaptera statywu.
+Podbródek schodzi do Z=-14 mm. Nie koliduje z adapterem znajdującym się
+dalej z tyłu, pod środkiem ramy.
+
+PRZYMIARKA
+
+Najpierw wydrukuj 00-eye-fit-gauge-PRINT.stl. To przedni wycinek maski,
+nie samodzielna część montażowa ani dystans ustawiający głębokość.
+Porównaj środki obu otworów z osiami oczu i sprawdź odsłonięcie powiek
+oraz kamery. Docelowa płaszczyzna przodu jest około 43,36 mm przed
+przednią krawędzią nieruchomej ramy (Y=-40,643 mm).
+Sprawdzian należy oceniać w docelowym położeniu; przyłożenie bezpośrednio
+do gałek ocznych nie odtwarza głębokości pełnej maski.
+
+Przymierz nowy dolny nośnik. Następnie załóż pełną maskę i osłonę.
+Zakres ruchu sprawdzaj stopniowo w aplikacji, szczególnie powieki i kamerę.
+Nie wymuszaj położeń mechanizmu ręką. Upewnij się, że przewody nie
+wchodzą w wolne miejsce pozostawione dla cięgien.
+
+ŚRUBY I MONTAŻ
+
+Maska: dotychczasowe 4 × M3×16 i 4 nakrętki M3 w tulejkach osłony.
+Środki mocowań pozostają X=±81,5 mm, Z=25 i 55 mm.
+Łby śrub spoczywają na dotychczasowej płaszczyźnie Y=-62 mm;
+głębsze kanały dostępu pozwalają użyć śrub o tej samej długości.
+Dobierz łby mieszczące się w kanałach Ø6,4 mm. Dokręcaj równomiernie.
+
+Osłona: 4 × M3×12 i nakrętki, tak jak w V3.
+Rama + nośnik + adapter: 4 × M4×40, podkładki i nakrętki w adapterze V2.
+Płytka 64 × 28 mm: izolacyjne dystanse minimum 5 mm i regulowane okna
+mocujące w dotychczasowym miejscu. Przepust przewodów pozostaje z tyłu.
+Sprawdź długości śrub i dostęp do łbów na rzeczywistym złożeniu.
+
+DRUK
+
+Pliki -PRINT są ustawione do druku w milimetrach, w skali 100%.
+Maska leży przednią płaszczyzną na stole: około 180 × 99 × 25,7 mm.
+Początkowa warstwa jest obwodem owalnej twarzy z dwoma otworami na oczy.
+Sprawdź podgląd warstw, lokalne nawisy i mosty przy wewnętrznych
+wybraniach oraz mocowaniach. Dobierz lokalne podpory w slicerze,
+jeżeli wymaga ich drukarka; nie wykonywano jeszcze fizycznego wydruku.
+Punkt wyjścia: PETG, warstwa 0,2 mm, 4–5 obrysów, 25–35% wypełnienia.
+Nośnik drukuj dolną płaszczyzną na stole, osłonę zgodnie z orientacją V3.
+Folder assembly zawiera pozycje montażowe, nie orientacje do druku.
+
+WERYFIKACJA
+
+Sprawdzono ponownie zapisane STL: zamknięcie siatek, spójność ścian,
+jedną połączoną bryłę i dodatnią objętość każdej części.
+Maska nie przecina ramy, osłony, nośnika ani 20 sprawdzonych części
+w odtworzonej pozycji referencyjnej. Pozostawiono sferyczną przestrzeń
+o promieniu 24 mm wokół osi każdego oka i wybrania przy dolnych cięgnach.
+To rezerwa konstrukcyjna, nie pełna symulacja mechanizmu w ruchu.
+Nie sprawdzono korpusów serw, wkrętów, przewodów ani całej zmodyfikowanej
+kamery. Wymagana jest fizyczna przymiarka i test pełnego zakresu ruchu.
+Szczegółowe wyniki i dane źródłowe: verification.json.
+
+ŹRÓDŁA
+
+Geometria: ../build_head_v4.py; podgląd: ../render_head_v4.py i cad_preview.py.
+Generowanie korzysta z oryginalnego 3MF oraz części V3 zapisanych w projekcie.
+assembly.scad jest przeglądarką gotowych siatek; OpenSCAD nie uruchamiano.
+Źródła i pliki starszych wersji pozostają zachowane w katalogu projektu.
+
+Oryginalny EyeMech: Will Cogley / NMRobotics, CC BY-NC-SA 4.0.
+Obudowa V4 jest adaptacją uwzględniającą geometrię tego projektu,
+udostępnioną na tych samych warunkach. Kopia licencji: references/License.txt.

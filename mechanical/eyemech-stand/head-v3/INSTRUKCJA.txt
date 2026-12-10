@@ -1,0 +1,133 @@
+EYEMECH ε3.2 — NIERUCHOMA OBUDOWA V3
+2026-10-15 | RZECZYWISTY MODEL DO DRUKU I PRZYMIARKI
+
+ZAWARTOŚĆ
+
+01-carrier-PRINT.stl — dolny nośnik ramy i płytki sterownika.
+02-hood-PRINT.stl — zdejmowana osłona góry, boków i tyłu.
+03-visor-PRINT.stl — płaska przednia maska z dużym otwartym wizjerem.
+head-v3-cad.png — podgląd utworzony bezpośrednio z wyeksportowanych STL.
+carrier-and-pcb.png — rozmieszczenie płytki na dolnym nośniku.
+assembly/ — te same części w położeniu montażowym; nie używać ich orientacji
+            jako gotowej orientacji do druku.
+assembly.scad — podgląd złożenia z ramą referencyjną i adapterem V2.
+verification.json — wyniki kontroli geometrii.
+
+Wymiary obudowy po złożeniu: szerokość 176, głębokość 167, wysokość 85 mm.
+Obudowa nie ma napędu obrotu ani przegubu szyi. Zestaw korzysta z adaptera
+V2 do statywu Genesis Thulium 350D, dołączonego w folderze v2.
+Maska ma otwarty wizjer, bez szyby przesłaniającej oczy i kamerę.
+
+PODSTAWA WYMIAROWANIA
+
+Rama pochodzi z oryginalnych plików MG90s A/B, obiekt 17. Zweryfikowano
+identyczną geometrię obu ram. Otwory pionowe mają Ø4,500 mm i rozstaw
+47,000 × 57,214 mm. Rama ma 145,400 × 95,000 × 15,891 mm.
+Wysokość złożonego mechanizmu około 65 mm i płytka około 64 × 28 mm:
+pomiary podane przez użytkownika 15.10.2026.
+
+Nośnik dodaje 3 mm pod ramą: spód ramy jest na Z=3, jej najwyższy punkt
+według pomiaru użytkownika na około Z=68. W modelu sprawdzono brak
+przecięcia górnej osłony z rezerwą miejsca X=-75,7..75,7, Y=-50..60,
+Z=3,01..68 mm. Nie jest to model wszystkich położeń ruchomych części.
+Otwarty spód pod ramą i wybrania przy jej szczelinach ułatwiają dostęp
+do zatrzasków. Uchwyty obudowy znajdują się po zewnętrznej stronie ramy.
+
+PŁYTKA STEROWNIKA
+
+Miejsce na płytkę 64 × 28 mm znajduje się za ramą, środek X=0, Y=82 mm.
+Płytkę zamocuj na izolacyjnych dystansach o wysokości co najmniej 5 mm.
+Cztery podłużne okna mają nominalnie 12 × 6 mm; środki X=±27 mm,
+Y=72 i 92 mm. Pozwalają przesuwać mocowania zamiast narzucać jeden rozstaw.
+Dla trzpieni Ø2,5 mm dostępny zakres położenia jest w przybliżeniu:
+rozstaw wzdłuż długiego boku 44,5–63,5 mm, wzdłuż krótkiego 16,5–23,5 mm;
+przy skrajnych położeniach obu osi zakres ogranicza zaokrąglenie okien.
+Sprawdź zgodność z otworami rzeczywistej płytki. Nie wierć płytki w ciemno.
+Od spodu nośnika użyj podkładek Ø co najmniej 9 mm, aby śruby nie przeszły
+przez okna; przy samej elektronice dobierz małe podkładki izolacyjne.
+Model płytki w podglądzie pokazuje tylko obrys, bez złączy i elementów.
+
+Tylny przepust przewodów ma około 18 × 10 mm i leży z boku, za płytką.
+Dwa prostokątne otwory w podłodze obok płytki służą opasce odciążającej
+wiązkę. Doprowadź przewody tak, żeby nie zaczepiały o cięgna ani powieki.
+Raspberry Pi pozostaje obok stojaka. Przyjmujemy krótkie bezpośrednie
+I2C, orientacyjnie 20–50 cm zależnie od trasy, z testem przy 100 kHz
+i ruchu wszystkich serw. Nie zmieniono oprogramowania ani ustawień Pi.
+Oznaczenie PCA9685 podane przez użytkownika pozostaje rozbieżne z LU9685
+w kodzie aplikacji; rozstrzygnie to oznaczenie rzeczywistego układu.
+Obudowa bazuje na zmierzonej płytce i nie zależy od nazwy protokołu.
+
+ELEMENTY MONTAŻOWE — DO KONTROLI PODCZAS PRZYMIARKI
+
+Rama + nośnik + adapter: 4 śruby M4×40, 4 nakrętki M4 w adapterze,
+podkładki pod łbami. Nośnik ma dodatkowe 3 mm grubości, dlatego długość
+jest większa niż w instrukcji samodzielnego adaptera V2 (M4×35).
+Sprawdź wystawanie końcówek i dostęp do łbów w swoim mechanizmie.
+
+Osłona do nośnika: 4 śruby M3×12 i 4 nakrętki M3.
+Wkręcane poziomo z boków, po dwie na stronę. Nakrętki wkłada się od
+wewnętrznej strony czterech słupków dolnego nośnika przed zamknięciem.
+
+Maska do osłony: 4 śruby M3×16 i 4 nakrętki M3.
+Nakrętki wkłada się od tylnej strony czterech przednich tulejek osłony.
+Nie zastępować M3×16 krótszymi bez sprawdzenia zazębienia w nakrętce.
+
+Płytka: 4 izolacyjne dystanse co najmniej 5 mm, śruby M2 lub M2,5 dobrane
+do rzeczywistych otworów, nakrętki i podkładki. Dla dystansu 5 mm
+długość śruby około 14–16 mm jest punktem wyjścia do przymiarki.
+Jedna opaska kablowa około 2,5 mm szerokości do odciążenia przewodów.
+Mocowanie gniazda i metalowej przejściówki statywu: instrukcja w v2.
+
+DRUK
+
+Pliki z końcówką -PRINT ustawiono na stole w następujący sposób:
+- nośnik: dolną płaszczyzną, gabaryt wydruku 176 × 163 × 24 mm;
+- osłona: tylną ścianką na stole, około 176 × 70,7 × 163 mm;
+- maska: przednią powierzchnią na stole, około 170,72 × 85 × 3,7 mm.
+Jednostki: milimetry, skala 100%. Nie drukuj ramy referencyjnej ponownie.
+Sprawdź obrys stołu i wysokość dostępną na swojej drukarce.
+
+Punkt wyjścia: PETG, warstwa 0,2 mm, 4–5 obrysów, 25–35% wypełnienia.
+Dla wysokiej osłony rozważ brim. W podglądzie warstw sprawdź mosty
+nad otworami, kieszeniami nakrętek i tylną wentylacją. Podpory lokalne
+dobierz w slicerze; nie zweryfikowano jeszcze konkretnego profilu druku.
+
+KOLEJNOŚĆ ZŁOŻENIA
+
+1. Najpierw przymierz nośnik do ramy i adaptera. Otwory mają się pokrywać
+   bez wyginania wydruków. Sprawdź swobodę zatrzasków i mechanizmu.
+2. Umieść nakrętki osłony w słupkach nośnika oraz nakrętki maski w osłonie.
+3. Zamocuj płytkę na dystansach. Podłącz i ułóż przewody z zapasem ruchu.
+4. Przykręć ramę przez nośnik do adaptera dłuższymi śrubami M4.
+5. Załóż osłonę z góry i przykręć boczne M3. Zamocuj maskę przednią.
+6. Sprawdź wzrokowo wolną przestrzeń. Zakresy ruchu testuj stopniowo
+   przez istniejącą aplikację, bez wymuszania położeń mechanizmu ręką.
+7. Po założeniu całej obudowy sprawdź stateczność statywu i prowadzenie
+   przewodów w docelowym ustawieniu pokazowym.
+
+KONTROLE WYKONANE NA PLIKACH
+
+Wszystkie trzy STL są zamknięte, mają spójną orientację ścian, dodatnią
+objętość i jedną połączoną bryłę. Sprawdzono także ponowny odczyt STL.
+Brak przecięć między trzema częściami, z oryginalną nieruchomą ramą,
+między nośnikiem a adapterem oraz z nominalnym obrysem samej płytki.
+Sprawdzono rezerwę miejsca pod górną osłoną opisaną powyżej.
+Nie odtworzono wszystkich położeń serw, powiek, cięgien, kamery ani kabli;
+nie wykonano próby obciążeniowej ani fizycznego wydruku. To model
+wykonawczy do pierwszej przymiarki, wymagający tej kontroli przed pokazem.
+
+ŹRÓDŁA I EDYCJA
+
+Geometrię tworzy ../build_head_v3.py; wierny podgląd ../render_head_v3.py.
+Zależności: Python, numpy, manifold3d, trimesh, shapely, matplotlib,
+Pillow, mapbox-earcut. Źródło odczytuje zachowane frame.npz i raport V2.
+Pełny wykaz przejrzanych plików druku: source-inventory.json.
+parameters.json opisuje bieżące założenia; zmiany geometrii wprowadza się
+w źródle build_head_v3.py. Nie jest to samodzielny plik konfiguracyjny.
+OpenSCAD jest jedynie przeglądarką zapisanych siatek; nie był tu uruchamiany.
+
+Oryginalny EyeMech: Will Cogley / NMRobotics, CC BY-NC-SA 4.0.
+Kopia licencji oryginału: ../references/License.txt.
+Obudowa V3 jest nową adaptacją uwzględniającą geometrię oryginalnej ramy,
+udostępnioną na tych samych warunkach. Oryginalne pliki projektu nie zostały
+zmienione. Wizualizacja koncepcyjna V2 nie służyła jako geometria obudowy.

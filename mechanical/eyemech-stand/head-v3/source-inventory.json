@@ -1,0 +1,37 @@
+[
+  {
+    "file": "EyeMech ε3.2 All Plates - BambuStudio.3mf",
+    "mesh_count": 0,
+    "build_items": 77
+  },
+  {
+    "file": "EyeMech ε3.2 All Plates.3mf",
+    "mesh_count": 133,
+    "build_items": 77
+  },
+  {
+    "file": "EyeMech ε3.2 MG90s - A.3mf",
+    "mesh_count": 33,
+    "build_items": 19
+  },
+  {
+    "file": "EyeMech ε3.2 MG90s - B.3mf",
+    "mesh_count": 33,
+    "build_items": 19
+  },
+  {
+    "file": "EyeMech ε3.2 SG90 - A.3mf",
+    "mesh_count": 33,
+    "build_items": 19
+  },
+  {
+    "file": "EyeMech ε3.2 SG90 - B.3mf",
+    "mesh_count": 33,
+    "build_items": 19
+  },
+  {
+    "file": "EyeMech ε3.2 Testing Plate.3mf",
+    "mesh_count": 1,
+    "build_items": 1
+  }
+]

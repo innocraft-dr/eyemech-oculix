@@ -1,0 +1,314 @@
+{
+  "version": "V5",
+  "date": "2026-10-16",
+  "eye_axes_mm": {
+    "x": [
+      -37.5,
+      37.5
+    ],
+    "y": -60.90357844756449,
+    "z": 22.09100150994263,
+    "pitch": 75
+  },
+  "eye_opening_min_diameter_mm": 48,
+  "body_section_stations_y_rx_centerz_rz_mm": [
+    [
+      -58.0,
+      94.0,
+      29.0,
+      66.0
+    ],
+    [
+      -48.0,
+      97.0,
+      30.0,
+      75.0
+    ],
+    [
+      -10.0,
+      101.0,
+      31.0,
+      82.0
+    ],
+    [
+      25.0,
+      101.0,
+      31.0,
+      83.0
+    ],
+    [
+      60.0,
+      97.0,
+      29.0,
+      78.0
+    ],
+    [
+      96.0,
+      85.0,
+      27.0,
+      69.0
+    ],
+    [
+      111.0,
+      72.0,
+      29.0,
+      58.0
+    ],
+    [
+      124.0,
+      48.0,
+      34.0,
+      39.0
+    ],
+    [
+      131.0,
+      20.0,
+      38.0,
+      17.0
+    ],
+    [
+      134.0,
+      0.8,
+      39.0,
+      0.8
+    ]
+  ],
+  "transverse_wall_offset_mm": 3.6,
+  "split_z_mm": [
+    14,
+    14.3
+  ],
+  "head_bounds_mm": [
+    [
+      -101.0,
+      -84.0,
+      -14.0
+    ],
+    [
+      101.0,
+      134.0,
+      114.0
+    ]
+  ],
+  "exports": {
+    "01-carrier": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 75391.93074981011,
+      "size_mm": [
+        197.67710876464844,
+        186.9894561767578,
+        24.0
+      ],
+      "bounds_mm": [
+        [
+          -98.83411407470703,
+          -58.0,
+          0.0
+        ],
+        [
+          98.8429946899414,
+          128.9894561767578,
+          24.0
+        ]
+      ],
+      "triangles": 12904
+    },
+    "02-hood": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 231451.59345501135,
+      "size_mm": [
+        202.0,
+        99.69999980926514,
+        192.0
+      ],
+      "bounds_mm": [
+        [
+          -101.0,
+          -114.0,
+          0.0
+        ],
+        [
+          101.0,
+          -14.300000190734863,
+          192.0
+        ]
+      ],
+      "triangles": 62682
+    },
+    "03-eye-mask": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 75905.11157259645,
+      "size_mm": [
+        187.9971923828125,
+        109.0,
+        25.700000762939453
+      ],
+      "bounds_mm": [
+        [
+          -93.99859619140625,
+          -95.0,
+          0.0
+        ],
+        [
+          93.99859619140625,
+          14.0,
+          25.700000762939453
+        ]
+      ],
+      "triangles": 19638
+    },
+    "00-eye-fit-gauge": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 25583.10739321081,
+      "size_mm": [
+        180.0182647705078,
+        88.15350341796875,
+        3.0
+      ],
+      "bounds_mm": [
+        [
+          -90.0091323852539,
+          -74.15350341796875,
+          0.0
+        ],
+        [
+          90.0091323852539,
+          14.0,
+          3.0
+        ]
+      ],
+      "triangles": 5520
+    }
+  },
+  "part_overlap_mm3": {
+    "01-carrier / 02-hood": 0.0,
+    "01-carrier / 03-eye-mask": 0.0,
+    "02-hood / 03-eye-mask": 0.0
+  },
+  "reference_pose_overlap_mm3": {
+    "01-carrier": {
+      "part-1": 0.0,
+      "part-17": -2.001037410857137e-14,
+      "part-19": 0.0,
+      "part-21": 0.0,
+      "part-24": 0.0,
+      "part-25": 0.0,
+      "part-28": 0.0,
+      "part-29": 0.0,
+      "part-32": 0.0,
+      "part-33": 0.0,
+      "part-36": 0.0,
+      "part-37": 0.0,
+      "part-41": 0.0,
+      "part-45": 0.0,
+      "part-46": 0.0,
+      "part-48": 0.0,
+      "part-49": 0.0,
+      "part-50": 0.0,
+      "part-51": 0.0,
+      "part-eye-right": 0.0
+    },
+    "02-hood": {
+      "part-1": 0.0,
+      "part-17": 0.0,
+      "part-19": 0.0,
+      "part-21": 0.0,
+      "part-24": 0.0,
+      "part-25": 0.0,
+      "part-28": 0.0,
+      "part-29": 0.0,
+      "part-32": 0.0,
+      "part-33": 0.0,
+      "part-36": 0.0,
+      "part-37": 0.0,
+      "part-41": 0.0,
+      "part-45": 0.0,
+      "part-46": 0.0,
+      "part-48": 0.0,
+      "part-49": 0.0,
+      "part-50": 0.0,
+      "part-51": 0.0,
+      "part-eye-right": 0.0
+    },
+    "03-eye-mask": {
+      "part-1": 0.0,
+      "part-17": 0.0,
+      "part-19": 0.0,
+      "part-21": 0.0,
+      "part-24": 0.0,
+      "part-25": 0.0,
+      "part-28": 0.0,
+      "part-29": 0.0,
+      "part-32": 0.0,
+      "part-33": 0.0,
+      "part-36": 0.0,
+      "part-37": 0.0,
+      "part-41": 0.0,
+      "part-45": 0.0,
+      "part-46": 0.0,
+      "part-48": 0.0,
+      "part-49": 0.0,
+      "part-50": 0.0,
+      "part-51": 0.0,
+      "part-eye-right": 0.0
+    }
+  },
+  "hood_conservative_clearance_bounds_mm": [
+    [
+      -75.7,
+      -50,
+      3.01
+    ],
+    [
+      75.7,
+      60,
+      68
+    ]
+  ],
+  "hood_conservative_clearance_overlap_mm3": 0.0,
+  "pcb_reserved_space_bounds_mm": [
+    [
+      -34,
+      66,
+      7.9
+    ],
+    [
+      34,
+      98,
+      35
+    ]
+  ],
+  "pcb_reserved_space_overlap_mm3": {
+    "01-carrier": 0.0,
+    "02-hood": 0.0,
+    "03-eye-mask": 0.0
+  },
+  "adapter_overlap_mm3": {
+    "01-carrier": 0.0,
+    "02-hood": 0.0,
+    "03-eye-mask": 0.0
+  },
+  "frame_mount_change_volume_mm3": {
+    "-23.500,-28.607": 6.08478483758239e-06,
+    "-23.500,28.607": 5.8341420779475044e-06,
+    "23.500,-28.607": 5.205828479455792e-06,
+    "23.500,28.607": 6.1591065880636806e-06
+  },
+  "discarded_carrier_fragments_mm3": [
+    3825.254092780785
+  ],
+  "limits": [
+    "Reference pose, not full motion simulation.",
+    "Servo bodies, screws, cables, camera and board connectors require physical check.",
+    "Nominal transverse wall offset is not a global minimum wall thickness claim.",
+    "No physical print, structural or stability test."
+  ]
+}

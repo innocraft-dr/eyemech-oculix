@@ -1,0 +1,9 @@
+[Unit]
+Description=Oculix power-off request
+
+[Path]
+PathExists=/run/oculix-power/request
+Unit=oculix-poweroff.service
+
+[Install]
+WantedBy=multi-user.target

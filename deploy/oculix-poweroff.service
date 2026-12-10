@@ -1,0 +1,8 @@
+[Unit]
+Description=Power off Raspberry Pi requested from Oculix
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/rm -f /run/oculix-power/request
+ExecStart=/usr/bin/sleep 3
+ExecStart=/usr/bin/systemctl --no-block poweroff

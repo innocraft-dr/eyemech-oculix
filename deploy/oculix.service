@@ -1,0 +1,30 @@
+[Unit]
+Description=Oculix EyeMech camera and face tracking
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=oculix
+Group=oculix
+SupplementaryGroups=video i2c
+WorkingDirectory=/home/oculix/oculix-robot
+ExecStart=/home/oculix/oculix-robot/.venv/bin/python -m oculix_robot --config /home/oculix/oculix-robot/config.json
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/oculix/oculix-robot/data
+RuntimeDirectory=oculix-power
+RuntimeDirectoryMode=0700
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

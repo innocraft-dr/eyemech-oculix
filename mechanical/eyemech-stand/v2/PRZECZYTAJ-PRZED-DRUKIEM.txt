@@ -1,0 +1,130 @@
+EYEMECH ε3.2 / GENESIS THULIUM 350D — V2
+2026-10-15 | PROTOTYP DO PRZYMIARKI
+
+1. CO ZMIENIONO
+
+Adapter V2 mocuje ramę przez cztery pionowe otwory w podstawie.
+Forma głowy w head-concept-v2.png to propozycja nowoczesnej obudowy:
+jasne, obłe panele, grafitowe wnęki oczu, zwężony tył i zdejmowana osłona
+serwisowa. Obudowa powinna mocować się do nieruchomej ramy, z dostępem
+do serw i przewodów. Oczy i powieki pozostają odkryte w pełnym zakresie ruchu.
+Wizualizacja nie jest modelem CAD ani dokładnym odwzorowaniem statywu
+i wnętrza. Obudowy głowy nie ma jeszcze w plikach STL.
+
+2. POMIARY ORYGINALNEJ RAMY
+
+Źródło: EyeMech ε3.2 / 3D Prints / EyeMech ε3.2 MG90s - A.3mf oraz B.3mf.
+Obiekt 17. W obu plikach wierzchołki i trójkąty ramy są identyczne.
+Wymiary ramy: 145,400 × 95,000 × 15,891 mm.
+Otwory pionowe: 4 × Ø4,500 mm; rozstaw osi 47,000 × 57,214 mm.
+Grubość materiału przy otworach: 4,800 mm.
+Środki otworów od minimalnych X i Y ramy, w milimetrach:
+P1: X=49,200; Y=12,036
+P2: X=49,200; Y=69,250
+P3: X=96,200; Y=12,036
+P4: X=96,200; Y=69,250
+Przód/oczy odpowiadają stronie minimalnego Y.
+
+Rysunek: base-hole-pattern-v2.png. To pomiar geometrii, a nie wydruku.
+Rama ma również sześć otworów bocznych Ø4,600 mm. V2 ich nie używa.
+Przy podporach wybrano przestrzeń pod szczelinami zatrzasków: luz 0,4 mm,
+głębokość 12 mm. Nie jest to sprawdzenie całego poruszającego się mechanizmu.
+
+3. CZĘŚCI DO WYDRUKOWANIA
+
+base-hole-gauge-v2.stl
+  Cienki sprawdzian rozstawu, grubość 2 mm, otwory Ø4,4 mm.
+  Małe wcięcie na środku krótszego boku oznacza przód.
+  Wydrukuj jako pierwszą część i sprawdź cztery otwory jednocześnie.
+
+adapter-spider-v2-FIT-PROTOTYPE.stl
+  Właściwy adapter: 61,000 × 71,214 × 28 mm.
+  Cztery podpory, otwory przelotowe Ø4,4 mm i gniazda nakrętek M4.
+  Rama spoczywa na wysokości 28 mm od dolnej płaszczyzny adaptera.
+
+socket-12mm-FIT-PROTOTYPE.stl
+  Wymienny moduł gniazda: Ø42 × 15 mm, przykręcany od spodu adaptera.
+  Kieszeń Ø16,3 mm i głębokość 12 mm, dolna warga 3 mm, przelot Ø10,2 mm.
+  Cztery boczne dociski M3 z nakrętkami unieruchamiają metalowy rdzeń.
+
+core-spacer-6mm-FIT-PROTOTYPE.stl
+  Pierścień próbny: wysokość 6 mm, Ø15,9 na zewnątrz, przelot Ø10,2 mm.
+  Wypełnia przestrzeń nad metalową przejściówką. Dopasuj wysokość do
+  rzeczywistej całkowitej wysokości przejściówki, nie tylko odcinka gwintu.
+
+4. GWINT STATYWU I GŁĘBOKOŚĆ GNIAZDA
+
+Producent Thulium 350D podaje gwint 3/8 cala i dołączoną przejściówkę
+na 5/8 cala: https://pl.genesis-zone.com/produkt/thulium-350d
+3/8 cala = 9,525 mm; 5/8 cala = 15,875 mm.
+Pomiar użytkownika: średnica prawie 15 mm, odcinek gwintu 6 mm.
+Jest to zgodne z identyfikacją dołączonej przejściówki 5/8 cala, ale sam
+pomiar średnicy nie określa skoku ani profilu. Strona Genesis ich nie podaje.
+
+W V2 NIE DRUKUJEMY GWINTU. Używamy oryginalnej metalowej przejściówki
+jako rdzenia z wewnętrznym gwintem 3/8 cala. Jej zewnętrzny gwint trafia
+do gładkiej kieszeni i jest blokowany dociskami. Nie należy traktować
+kieszeni Ø16,3 mm jako gwintu 5/8 cala.
+
+Kieszeń ma 12 mm głębokości, zgodnie z potrzebą zapasu. Głębokość kieszeni
+nie zwiększa długości zazębienia: przejściówka z gwintem długości 6 mm
+nie uzyska 12 mm współpracy. Trzeba też odróżnić zewnętrzny odcinek 5/8
+od użytecznej długości gwintu wewnętrznego 3/8 w konkretnej przejściówce.
+
+Zmierz całkowitą wysokość i ewentualny kołnierz przed złożeniem.
+Dla rdzenia o wysokości 6 mm pierścień próbny ma 6 mm; dla wyższego rdzenia
+potrzebny jest niższy pierścień. Za szeroki kołnierz wymaga zmiany kieszeni.
+Nie dociskaj pokrywy śrubami na siłę. Goły gwint statywu musi sięgać
+wystarczająco daleko w metalowy rdzeń ponad dolną wargą o grubości 3 mm.
+
+5. ŚRUBY I MONTAŻ — DOBÓR WSTĘPNY
+
+Rama do adaptera: 4 × M4×35, 4 nakrętki M4, podkładki pod łbami.
+Gniazdo do adaptera: 4 × M3×20, 4 nakrętki M3 w dolnych kieszeniach.
+Dociski promieniowe: 4 wkręty dociskowe M3, wstępnie długość 12–16 mm,
+oraz 4 nakrętki M3 w bocznych kieszeniach.
+Długości i dostęp do łbów trzeba sprawdzić na rzeczywistym złożeniu.
+
+Najpierw osadź nakrętki i przejściówkę w module gniazda, wycentruj ją
+dociskami, dobierz pierścień dystansowy, a następnie przykręć moduł
+do adaptera. Równomiernie dokręcaj dociski. Zamontuj nieruchomą ramę
+na czterech podporach. Metalową przejściówkę wkręca się na gwint statywu.
+Nakrętki w kieszeniach mają zapas wymiarowy; mogą wymagać podtrzymania.
+
+6. WYDRUK I PRZYMIARKA
+
+Proponowany punkt wyjścia: PETG, warstwa 0,2 mm, 5–6 obrysów,
+40–50% wypełnienia. Nie są to parametry potwierdzone próbą obciążeniową.
+Modele ustawiono dolną płaszczyzną na stole. W podglądzie warstw sprawdź
+mosty nad kieszeniami nakrętek i otworami bocznymi; dobierz podpory,
+jeśli wymaga ich drukarka. Jednostki STL: milimetry.
+
+Kolejność: sprawdzian otworów → przymiarka metalowego rdzenia w gnieździe
+→ adapter → montaż ramy bez zasilania → sprawdzenie pełnego ruchu
+oczu i powiek → próba stabilności kompletnego zestawu → obudowa.
+Obudowę należy wymiarować po uwzględnieniu serw, przewodów i ruchu.
+
+7. CO ZWERYFIKOWANO
+
+Wszystkie cztery STL: zamknięte siatki, spójna orientacja ścian,
+jedna połączona bryła, dodatnia objętość; sprawdzone po ponownym odczycie.
+Objętość przecięcia adaptera z nieruchomą ramą: numerycznie zero.
+Szczegóły: geometry-verification.json; podgląd: adapter-assembly-v2.png.
+Nie wykonano próby obciążenia, stateczności ani kontroli kolizji całego
+mechanizmu w ruchu. Pliki są prototypami do przymiarki.
+
+Źródło geometrii: ../build_adapter_v2.py (Python, numpy, manifold3d,
+trimesh, shapely, matplotlib, mapbox-earcut; czyta oryginalne 3MF).
+../adapter-concept.scad importuje wyeksportowane STL do podglądu złożenia.
+OpenSCAD nie był tu uruchamiany; kontrolę wykonano na plikach STL.
+
+8. POCHODZENIE I LICENCJA
+
+Oryginalny EyeMech ε3.2: Will Cogley / NMRobotics.
+Licencja oryginału: Creative Commons Attribution-NonCommercial-ShareAlike
+4.0 International (CC BY-NC-SA 4.0). Kopia: ../references/License.txt.
+Rama referencyjna pochodzi z oryginalnego projektu użytkownika.
+Adapter V2 i dokumentacja uwzględniają geometrię tej ramy; udostępnione
+na tych samych warunkach, z zachowaniem autorstwa oryginalnego projektu.
+Zmiany V2: cztery podpory od spodu, moduł gniazda metalowej przejściówki,
+sprawdzian, pierścień dystansowy i wybrania przy szczelinach zatrzasków.

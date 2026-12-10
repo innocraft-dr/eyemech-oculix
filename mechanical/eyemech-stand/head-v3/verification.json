@@ -1,0 +1,152 @@
+{
+  "parameters": {
+    "mechanism_height_user_mm": 65,
+    "pcb_size_user_mm": [
+      64,
+      28
+    ],
+    "wall_mm": 3,
+    "frame_raise_mm": 3,
+    "split_z_mm": 14,
+    "seam_gap_mm": 0.3,
+    "board_center_xy_mm": [
+      0,
+      82
+    ],
+    "board_standoff_min_mm": 5,
+    "front_opening_clear_at_midheight_mm": 156.72,
+    "front_opening_height_mm": 71,
+    "i2c_design_target_cm": [
+      20,
+      50
+    ]
+  },
+  "source_frame": [
+    "EyeMech ε3.2 MG90s - A.3mf",
+    "EyeMech ε3.2 MG90s - B.3mf"
+  ],
+  "frame_holes_mm": [
+    [
+      -23.50000759489653,
+      -28.607025930501713
+    ],
+    [
+      -23.50000793783901,
+      28.60702593050171
+    ],
+    [
+      23.50000759489654,
+      -28.607025930501713
+    ],
+    [
+      23.500007937838998,
+      28.607025930501713
+    ]
+  ],
+  "exports": {
+    "01-carrier": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 62057.22370538716,
+      "bounds_mm": [
+        [
+          -88.0,
+          -58.0,
+          0.0
+        ],
+        [
+          88.0,
+          105.0,
+          24.0
+        ]
+      ],
+      "triangles": 5092
+    },
+    "02-hood": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 159479.15561453873,
+      "bounds_mm": [
+        [
+          -88.0,
+          14.300000190734863,
+          0.0
+        ],
+        [
+          88.0,
+          85.0,
+          163.0
+        ]
+      ],
+      "triangles": 4106
+    },
+    "03-visor": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 11577.195723339488,
+      "bounds_mm": [
+        [
+          -85.36000061035156,
+          -85.0,
+          0.0
+        ],
+        [
+          85.36000061035156,
+          -0.0,
+          3.700000762939453
+        ]
+      ],
+      "triangles": 1348
+    }
+  },
+  "frame_overlap_mm3": {
+    "carrier": 7.461353990169048e-15,
+    "hood": 0.0,
+    "visor": 0.0
+  },
+  "part_overlap_mm3": {
+    "carrier_hood": 0.0,
+    "hood_visor": 0.0,
+    "carrier_visor": 0.0
+  },
+  "pcb_bare_board_overlap_mm3": {
+    "carrier": 0.0,
+    "hood": 0.0
+  },
+  "adapter_carrier_overlap_mm3": 0.0,
+  "slot_relief_removed_mm3": [
+    59.1482334984298,
+    1.8187743607657196,
+    25.687738730124952,
+    1.8187743607657678,
+    25.687738730124945
+  ],
+  "head_size_mm": [
+    176,
+    167,
+    85
+  ],
+  "conservative_hood_clearance_box_mm": [
+    [
+      -75.7,
+      -50,
+      3.01
+    ],
+    [
+      75.7,
+      60,
+      68
+    ]
+  ],
+  "hood_clearance_box_overlap_mm3": 0.0,
+  "limits": [
+    "Full moving assembly is not supplied in assembled coordinates in the reviewed print plates.",
+    "65 mm height and PCB 64 x 28 mm are approximate user measurements.",
+    "No collision check of moving linkage, eye camera, connectors, wires or screw heads.",
+    "PCB slots accept a range of hole positions; verify actual hole pattern and component clearance.",
+    "No structural or stand stability load test. Physical fit required."
+  ]
+}

@@ -1,0 +1,22 @@
+_acces/
+_instalki/
+*.ppk
+*.pub
+.venv/
+__pycache__/
+*.pyc
+*.log
+build/
+artifacts/
+config.json
+calibration_draft.json
+calibration_draft.json.tmp
+.calibration.lock
+data/
+
+.env
+.env.*
+*.pem
+*.key
+.deps/
+3D Prints/

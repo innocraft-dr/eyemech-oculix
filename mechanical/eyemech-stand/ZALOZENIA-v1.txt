@@ -1,0 +1,91 @@
+EyeMech ε3.2 — adapter do statywu Genesis / koncepcja v0.1
+Data: 2026-10-15
+
+Stan: koncepcja konstrukcyjna oparta na oryginalnej ramie, do przymiarki.
+Nie jest to zatwierdzony model do druku finalnego. OpenSCAD nie został tutaj
+uruchomiony; geometrię ramy i osi otworów odczytano bezpośrednio z siatki 3MF.
+Nie wykonano obliczeń wytrzymałości ani sprawdzenia kolizji całego mechanizmu.
+
+DANE Z MODELU
+Źródło: 3D Prints (folder z oryginalnymi plikami 3MF obok skryptów CAD)
+Pliki: EyeMech ε3.2 MG90s - A.3mf oraz MG90s - B.3mf; rama, obiekt 17.
+Oba warianty mają obwiednię ramy 145,400 × 95,000 × 15,891 mm.
+Osobny SnapEyemech v20.stl ma tę samą obwiednię.
+Sześć otworów bocznych: Ø4,600 mm, po trzy na stronę.
+Rozstaw sąsiednich osi: 16,81667 mm; skrajnych: 33,63334 mm.
+Oś otworów: 3,90012 mm nad najniższą płaszczyzną ramy.
+Grubość szyny w miejscu otworów: 6,000 mm.
+Układ adaptera: X szerokość, Y głębokość, Z góra.
+Y osi otworów względem środka obwiedni ramy: -24,68333; -7,86666; +8,95000 mm.
+Znak Y i dostępność otworów potwierdzić na zmontowanym egzemplarzu.
+
+ADAPTER
+Kołyska: podstawa 160 × 104 × 6 mm, boczne ucha grubości 6 mm.
+Dwa okna serwisowe w płycie oraz podparcie pod zewnętrznymi szynami ramy.
+Rama jest 20 mm nad górną powierzchnią płyty; to zapas projektowy,
+który trzeba sprawdzić dla powiek, zatrzasków i przewodów w całym zakresie ruchu.
+Szczelina montażowa po 0,35 mm z boku; przy skręcaniu użyć dopasowanych
+podkładek dystansowych, aby nie ściągać i nie odkształcać ramy.
+Wstępnie cztery śruby M4 z podkładkami, po dwie w skrajnych otworach każdej strony;
+środkowe otwory pozostają opcjonalne. Długość około 20 mm, do przymiarki.
+Nakładka gwintu od spodu: 46 × 46 mm, cztery śruby M4 w kwadracie 30 × 30 mm.
+Metalowa nakrętka 3/8-16 w gnieździe sześciokątnym ma zabezpieczenie przed
+obrotem i przed wypadnięciem; od góry zamyka ją płyta kołyski.
+W modelu AF=16 mm, wysokość=8 mm to WYŁĄCZNIE wartości zastępcze.
+Przed wykonaniem zmierzyć kupiony element; jego gwint musi pasować do statywu.
+Dolna warga ma 3 mm. Długość wystającej śruby statywu musi pozwolić na pełne
+osadzenie i odpowiednie zazębienie gwintu bez dobicia do mechanizmu.
+Orientację ustalać nakrętką kontrującą statywu, po sprawdzeniu jej obecności.
+
+GWINT
+Użytkownik potwierdził wystającą śrubę i zmierzył około 9 mm.
+Hipoteza: 3/8 cala = 9,525 mm, 16 zwojów/cal = skok 1,5875 mm.
+Nie potwierdzono konkretnego modelu Genesis ani profilu gwintu.
+Nie przyjmować M9. 3/8 BSW i 3/8 UNC mają różne profile mimo tego samego skoku;
+dobierać metalowy element do rzeczywistego gwintu, bez wkręcania na siłę.
+Potwierdzenie: model statywu, dokładna średnica, skok oraz długość śruby.
+Pomiar od pierwszego do jedenastego grzbietu powinien dać ok. 15,875 mm dla 16 TPI,
+jeżeli wystarczy długości gwintu. Dla krótszej śruby użyć grzebienia do gwintów
+lub znanego pasującego adaptera mikrofonowego.
+
+OBUDOWA POKAZOWA
+Rekomendowany wariant: drukowany front z jednym szerokim otworem na oczy,
+przezroczyste boki i zdejmowany tył/góra. Mechanizm widoczny dla publiczności.
+Wariant drugi: ta sama kołyska, pełne krycie boków, front jako wizjer robota.
+Wariant trzeci: otwarta kołyska na etap wymiany i kalibracji serw.
+Punktem wyjścia dla zewnętrznej obudowy jest ok. 176 × 160 × 92 mm.
+To przyjęta przestrzeń do dalszego projektu, NIE obwiednia sprawdzonego złożenia.
+Front 2,4 mm z otworem 134 × 62 mm, narożniki zaokrąglone.
+Model frontu w SCAD jest szkicem bez zaprojektowanych mocowań obudowy.
+Obudowa mocowana do adaptera, niezależnie od zatrzasków i dźwigni mechanizmu.
+Wymagana kontrola: zakres powiek, ruch oka z kamerą, pole widzenia obiektywu,
+dostęp do wszystkich serw i wypinania zatrzasków od spodu.
+Przewody wyprowadzić z tyłu z odciążeniem i zapasem na ruch kamery.
+Raspberry Pi i zasilacze korzystniej umieścić przy podstawie statywu;
+układ przewodów serw i sterownika dobrać do istniejącej instalacji.
+Wyłącznik zasilania serw dostępny dla operatora. STOP w aplikacji wyłącza PWM,
+nie odcina zasilania; przycisk Power off wyłącza Raspberry Pi.
+
+DRUK I PRZYMIARKA
+Punkt wyjścia dla adaptera: PETG, warstwa 0,2 mm, 5–6 obrysów,
+40–50% wypełnienia; lokalnie pełne wypełnienie przy śrubach i gnieździe nakrętki.
+Są to parametry startowe, a nie gwarancja udźwigu.
+Najpierw part="side_gauge": mała płytka do sprawdzenia rzeczywistego rozstawu.
+Następnie part="nut_gauge" po wpisaniu wymiarów metalowej nakrętki.
+Dopiero po przymiarce ustalić prześwity, wydruk kołyski i długości śrub.
+Sprawdzić stabilność z rzeczywistą masą i przewodami, pełny zakres ruchu
+oraz możliwość wymiany serwa przed zaprojektowaniem ostatecznej osłony.
+
+ŹRÓDŁA
+Genesis Thulium 350D: https://pl.genesis-zone.com/produkt/thulium-350d
+Genesis Thulium 700: https://pl.genesis-zone.com/produkt/thulium-700
+Producent potwierdza 3/8 cala dla tych modeli; model użytkownika nie jest znany.
+Przykład specyfikacji 3/8 BSW-16 producenta statywów K&M:
+https://www.k-m.de/media/pdf/a8/b5/97/23690-300-55.pdf
+Instrukcja montażu EyeMech ε3.2, strony 5–7: zaczepy i montaż ramy/serw.
+
+Atrybucja oryginalnej geometrii: Will Cogley / NMRobotics, EyeMech ε3.2.
+Licencja dołączona do plików użytkownika: CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Kopia niezmienionej ramy w references/original-frame.stl służy wyłącznie przymiarce.
+Koncepcja adaptera oraz materiały zależne w tym folderze: CC BY-NC-SA 4.0.

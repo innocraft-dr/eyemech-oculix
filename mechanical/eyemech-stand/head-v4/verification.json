@@ -1,0 +1,338 @@
+{
+  "date": "2026-10-16",
+  "eye_axes_mm": {
+    "x": [
+      -37.5,
+      37.5
+    ],
+    "y": -60.90357844756449,
+    "z": 22.09100150994263,
+    "pitch": 75
+  },
+  "eye_opening_min_diameter_mm": 48,
+  "eye_sphere_keepout_radius_mm": 24,
+  "source_frame_to_V3_translation_mm": [
+    7.105427357601002e-15,
+    -60.90357844756449,
+    22.09100150994263
+  ],
+  "source_pose_evidence": {
+    "17": {
+      "name": "SnapEyemech v20",
+      "source_file": "EyeMech ε3.1 CA.3mf",
+      "source_offset": [
+        0.0,
+        67.7606029510498,
+        -11.145500659942627
+      ]
+    },
+    "19": {
+      "name": "SnapEyemech v20",
+      "source_file": "EyeMech ε3.1 CA.3mf",
+      "source_offset": [
+        42.45000076293945,
+        62.165998458862305,
+        -5.845499515533447
+      ]
+    },
+    "21": {
+      "name": "SnapEyemech v20",
+      "source_file": "EyeMech ε3.1 CA.3mf",
+      "source_offset": [
+        -42.45000076293945,
+        62.165998458862305,
+        -5.845499515533447
+      ]
+    },
+    "41": {
+      "name": "EyeCorePivotHolder",
+      "source_file": "EyeMech ε3.1 CA.3mf",
+      "source_offset": [
+        0.0,
+        5.450000762939453,
+        6.133009433746338
+      ]
+    },
+    "45": {
+      "name": "EyeCorePivotHolder",
+      "source_file": "EyeMech ε3.1 CB.3mf",
+      "source_offset": [
+        0.0,
+        6.049999713897705,
+        -3.2500000596046448
+      ]
+    },
+    "46": {
+      "name": "EyeAdaptor",
+      "source_file": "EyeMech ε3.1 CB.3mf",
+      "source_offset": [
+        0.0,
+        0.0007050037384033203,
+        -5.5000001192092896
+      ]
+    },
+    "48": {
+      "name": "CentralServoHorn",
+      "source_file": "EyeMech ε3.1 111.step",
+      "source_offset": [
+        0.0,
+        7.750386714935303,
+        12.400000095367432
+      ]
+    },
+    "49": {
+      "name": "LateralFrame",
+      "source_file": "EyeMech ε3.1 111.step",
+      "source_offset": [
+        0.0,
+        19.5,
+        9.924999952316284
+      ]
+    },
+    "50": {
+      "name": "EyeAdaptor",
+      "source_file": "EyeMech ε3.1 111.step",
+      "source_offset": [
+        37.5,
+        6.307275772094727,
+        5.824999809265137
+      ]
+    },
+    "51": {
+      "name": "EyeAdaptor",
+      "source_file": "EyeMech ε3.1 111.step",
+      "source_offset": [
+        -37.5,
+        6.307275772094727,
+        5.824999809265137
+      ]
+    },
+    "25": {
+      "name": "LidTR",
+      "source_file": "EyeMech ε3.1 AD.3mf",
+      "source_offset": [
+        37.50002098083496,
+        -5.427375078201294,
+        -7.906314849853516
+      ]
+    },
+    "29": {
+      "name": "LidBR",
+      "source_file": "EyeMech ε3.1 AC.3mf",
+      "source_offset": [
+        37.49984073638916,
+        -5.427265405654907,
+        7.906749963760376
+      ]
+    },
+    "33": {
+      "name": "LidTR",
+      "source_file": "EyeMech ε3.1 AB.3mf",
+      "source_offset": [
+        -37.50002098083496,
+        -5.427375078201294,
+        -7.906314849853516
+      ]
+    },
+    "37": {
+      "name": "LidBR",
+      "source_file": "EyeMech ε3.1 AA.3mf",
+      "source_offset": [
+        -37.49984073638916,
+        -5.427265405654907,
+        7.906749963760376
+      ]
+    },
+    "24": {
+      "name": "2xBottomLidLever",
+      "source_file": "EyeMech ε3.1 AD.3mf",
+      "source_offset": [
+        55.425315856933594,
+        38.66325920820236,
+        -19.242079734802246
+      ]
+    },
+    "28": {
+      "name": "PivotLarge",
+      "source_file": "EyeMech ε3.1 AC.3mf",
+      "source_offset": [
+        55.425315856933594,
+        23.663276374340057,
+        19.106889724731445
+      ]
+    },
+    "32": {
+      "name": "2xBottomLidLever",
+      "source_file": "EyeMech ε3.1 AB.3mf",
+      "source_offset": [
+        -55.425315856933594,
+        38.66325920820236,
+        -19.242079734802246
+      ]
+    },
+    "36": {
+      "name": "PivotLarge",
+      "source_file": "EyeMech ε3.1 AA.3mf",
+      "source_offset": [
+        -55.425315856933594,
+        23.663276374340057,
+        19.106889724731445
+      ]
+    },
+    "1": {
+      "name": "Component74",
+      "source_file": "EyeMech ε3.1 - Component74.3mf",
+      "source_offset": [
+        -37.4991397857666,
+        -4.350079774856567,
+        0.0
+      ]
+    }
+  },
+  "hood_print_byte_identical_to_v3": true,
+  "unchanged_mount_centers_xz_mm": [
+    [
+      -81.5,
+      25
+    ],
+    [
+      -81.5,
+      55
+    ],
+    [
+      81.5,
+      25
+    ],
+    [
+      81.5,
+      55
+    ]
+  ],
+  "exports": {
+    "01-carrier": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 55874.278293705,
+      "bounds_mm": [
+        [
+          -88.0,
+          -58.0,
+          0.0
+        ],
+        [
+          88.0,
+          105.0,
+          24.0
+        ]
+      ],
+      "triangles": 5104
+    },
+    "02-hood": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 159479.15561453873,
+      "bounds_mm": [
+        [
+          -88.0,
+          14.300000190734863,
+          0.0
+        ],
+        [
+          88.0,
+          85.0,
+          163.0
+        ]
+      ],
+      "triangles": 4106
+    },
+    "03-eye-mask": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 74790.85561364773,
+      "bounds_mm": [
+        [
+          -89.9797592163086,
+          -85.0,
+          0.0
+        ],
+        [
+          89.9797592163086,
+          14.0,
+          25.700000762939453
+        ]
+      ],
+      "triangles": 21302
+    },
+    "00-eye-fit-gauge": {
+      "watertight": true,
+      "consistent_winding": true,
+      "bodies": 1,
+      "volume_mm3": 25601.271156592415,
+      "bounds_mm": [
+        [
+          -89.9797592163086,
+          -74.4990234375,
+          0.0
+        ],
+        [
+          89.9797592163086,
+          14.0,
+          3.0
+        ]
+      ],
+      "triangles": 6138
+    }
+  },
+  "part_overlap_mm3": {
+    "mask_frame": 0.0,
+    "carrier_frame": 2.222614453595284e-15,
+    "hood_frame": 0.0,
+    "mask_hood": 0.0,
+    "mask_carrier": 0.0,
+    "carrier_hood": 0.0
+  },
+  "mask_reference_pose_overlap_mm3": {
+    "17": 0.0,
+    "19": 0.0,
+    "21": 0.0,
+    "41": 0.0,
+    "45": 0.0,
+    "46": 0.0,
+    "48": 0.0,
+    "49": 0.0,
+    "50": 0.0,
+    "51": 0.0,
+    "25": 0.0,
+    "29": 0.0,
+    "33": 0.0,
+    "37": 0.0,
+    "24": 0.0,
+    "28": 0.0,
+    "32": 0.0,
+    "36": 0.0,
+    "1": 0.0,
+    "eye-right": 0.0
+  },
+  "eye_and_lower_linkage_keepout_overlap_mm3": [
+    0.0004179150092176441,
+    0.0005284748332324842,
+    -5.995204332975845e-15,
+    5.1958437552457326e-14
+  ],
+  "relief_removed_mm3": {
+    "mask": 6916.209010343649,
+    "carrier": 2357.6917764819154
+  },
+  "detached_front_strip_removed_mm3": [
+    3825.2536352002185
+  ],
+  "limits": [
+    "Source offsets restore a reference pose, not a complete calibrated motion model.",
+    "Servo bodies, screws, wires and custom camera assembly are not included in reference pose.",
+    "Check fit gauge on the physical mechanism before printing the complete face.",
+    "No physical print or full range-of-motion test."
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "camera": {
+    "device": "/dev/video0",
+    "width": 640,
+    "height": 480,
+    "fps": 30,
+    "fixed_fps": true,
+    "rotation": 0,
+    "mirror": false
+  },
+  "vision": {
+    "width": 320,
+    "fps": 20,
+    "cascade": "/usr/share/opencv4/haarcascades/haarcascade_frontalface_default.xml",
+    "min_face": 40,
+    "attention_min_face_ratio": 0.05,
+    "attention_threshold": 0.72
+  },
+  "tracking": {
+    "gain": 75,
+    "deadzone": 0.05,
+    "direction_x": -1,
+    "direction_y": -1,
+    "max_speed": 90,
+    "face_timeout": 0.6,
+    "prediction_seconds": 0.9,
+    "prediction_degrees": 20,
+    "lookahead": 0.12,
+    "horizontal_fov": 60,
+    "vertical_fov": 45,
+    "acquire_frames": 3,
+    "velocity_window": 0.3,
+    "return_seconds": 2.0,
+    "return_speed": 35,
+    "blink_hold_seconds": 0.4,
+    "auto_blink": true
+  },
+  "servos": {
+    "backend": "simulation",
+    "channels": {
+      "x": {
+        "label": "Oczy lewo / prawo",
+        "channel": 15,
+        "min": 30,
+        "max": 150,
+        "neutral": 90,
+        "speed": 60
+      },
+      "y": {
+        "label": "Oczy góra / dół",
+        "channel": 12,
+        "min": 50,
+        "max": 130,
+        "neutral": 90,
+        "speed": 60
+      },
+      "top_right": {
+        "label": "Górna prawa powieka",
+        "channel": 9,
+        "min": 0,
+        "max": 40,
+        "neutral": 40,
+        "closed": 0,
+        "speed": 60
+      },
+      "bottom_right": {
+        "label": "Dolna prawa powieka",
+        "channel": 6,
+        "min": 140,
+        "max": 180,
+        "neutral": 140,
+        "closed": 180,
+        "speed": 60
+      },
+      "bottom_left": {
+        "label": "Dolna lewa powieka",
+        "channel": 3,
+        "min": 0,
+        "max": 40,
+        "neutral": 40,
+        "closed": 0,
+        "speed": 60
+      },
+      "top_left": {
+        "label": "Górna lewa powieka",
+        "channel": 0,
+        "min": 140,
+        "max": 180,
+        "neutral": 140,
+        "closed": 180,
+        "speed": 60
+      }
+    }
+  },
+  "voice": {
+    "enabled": false,
+    "llm_url": "http://127.0.0.1:12345/v1",
+    "model": "google/gemma-2-9b",
+    "provider": "local",
+    "online_enabled": true,
+    "online_label": "OpenAI API — GPT-6 Luna",
+    "online_url": "https://api.openai.com/v1",
+    "online_model": "gpt-6-luna",
+    "online_api_key_env": "OPENAI_API_KEY",
+    "online_api_key_file": "data/voice/online-api-key",
+    "online_fallback_local": true,
+    "internet_enabled": true,
+    "weather_enabled": true,
+    "knowledge_search_enabled": true,
+    "internet_timeout": 8,
+    "input_device": "auto",
+    "output_device": "plughw:CARD=Headphones,DEV=0",
+    "vosk_model": "data/voice/vosk-model-small-pl-0.22",
+    "piper_model": "data/voice/pl_PL-gosia-medium.onnx",
+    "wake_word": "robot",
+    "listen_seconds": 15,
+    "utterance_merge_ms": 700,
+    "max_tokens": 120,
+    "llm_timeout": 90,
+    "history_turns": 6,
+    "volume": 65,
+    "system_volume": 100,
+    "status_sounds": true,
+    "status_volume": 18,
+    "thinking_voice": true,
+    "thinking_voice_chance": 30,
+    "thinking_motion": true,
+    "thinking_delay_ms": 1100,
+    "thinking_motion_percent": 65,
+    "public_mode": true,
+    "greetings_enabled": true,
+    "auto_listen": true,
+    "greeting_dwell": 3,
+    "greeting_absence": 10,
+    "greeting_cooldown": 90,
+    "greeting_quiet": 20,
+    "history_idle_seconds": 120
+  },
+  "web": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "trusted_hosts": [
+      "localhost",
+      "127.0.0.1"
+    ]
+  }
+}

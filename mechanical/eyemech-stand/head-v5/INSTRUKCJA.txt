@@ -1,0 +1,124 @@
+EYEMECH ε3.2 — ZAOKRĄGLONA GŁOWA V5
+16.10.2026 | MODEL DO DRUKU I PRZYMIARKI
+
+ZMIANA KSZTAŁTU
+
+Nowy korpus ma wypukłe boki, łukowe sklepienie i obły tył. Przekroje
+zmieniają się wzdłuż głowy; nie ma długich płaskich ścian ani płaskiego
+dachu. Maska zachowuje dwa oczodoły V4 i przechodzi w zaokrąglone czoło.
+Otwory na oczy mają minimalną średnicę 48 mm i rozstaw osi 75 mm.
+Oczy, otwory mocowania ramy i adapter statywu pozostają w tych samych
+współrzędnych. Gabaryt całej obudowy: 202 × 218 × 128 mm
+(szerokość × głębokość × wysokość), bez adaptera statywu.
+
+WERSJE I CZĘŚCI
+
+W V5 użyj kompletu trzech nowych części obudowy. Maska V4 i osłona
+V3/V4 nie mają nowego obrysu styku. Zachowaj mechanizm EyeMech oraz
+adapter statywu V2; ich geometria nie została zmieniona.
+
+00-eye-fit-gauge-PRINT.stl — 3 mm przedniej części maski do przymiarki.
+01-carrier-PRINT.stl — dolny nośnik z nowym obrysem i podporami ramy.
+02-hood-PRINT.stl — zdejmowany korpus obejmujący boki, sklepienie i tył.
+03-eye-mask-PRINT.stl — maska z nowym przejściem do czoła korpusu.
+
+Folder assembly zawiera te same części w położeniu montażowym.
+Folder references zawiera części oryginalnego mechanizmu do podglądu;
+nie drukuj ich ponownie jako części obudowy. assembly.scad służy do
+podglądu złożenia. Nie jest parametrycznym źródłem brył.
+
+NOŚNIK I WNĘTRZE
+
+Poprzednie poprzeczne ramiona nośnika przecinały elementy mocowania
+serw i dolne cięgna w odtworzonej pozycji źródłowej. W V5 podpory biegną
+wzdłuż wewnętrznej strony mechanizmu i łączą się z tylną poprzeczką.
+Zachowano cztery pola pod śruby M4, ich rozstaw 47 × 57,214 mm,
+wysokość podparcia 3 mm i wybrania pod zatrzaski oryginalnej podstawy.
+
+Miejsce na płytkę 64 × 28 mm znajduje się z tyłu, w środku obudowy.
+Środek płytki: X=0, Y=82 mm. Cztery okna pod mocowanie na dystansach
+pozostają przy X=±27 mm, Y=72 i 92 mm. Dopasuj śruby M2.5 i podkładki
+o średnicy co najmniej 9 mm do rzeczywistych otworów płytki; dystanse
+izolacyjne minimum 5 mm. Zarezerwowano wolną przestrzeń 68 × 32 mm
+od Z=7,9 do 35 mm. Złącza i wygięcie przewodów wymagają przymiarki.
+Płytka w wizualizacji jest wyłącznie obrysem, bez złączy i podzespołów.
+
+Przepust przewodów znajduje się na środku zaokrąglonego tyłu, przy
+szczelinie podziału. Wyżej są trzy szczeliny wentylacyjne. W podłodze
+zachowano dwa otwory do odciążenia przewodów opaską. Raspberry Pi
+pozostaje obok stojaka zgodnie z ustaleniami.
+
+ŚRUBY I MONTAŻ
+
+Rama + nośnik + adapter: 4 × M4×40, podkładki i nakrętki, jak w V4.
+Sprawdź rzeczywistą długość po złożeniu elementów.
+
+Korpus do nośnika: 4 × M3×12 oraz 4 nakrętki M3. Położenia bocznych
+mocowań: Y=-25 i 50 mm, Z=20 mm. Głębsze kanały prowadzą do gniazd
+łbów przy X=±87 mm. Średnica kanałów dostępu wynosi 6,6 mm.
+
+Maska do korpusu: 4 × M3×16 i 4 nakrętki M3. Rozstaw mocowań
+pozostaje X=±81,5 mm, Z=25 i 55 mm; płaszczyzna pod łby Y=-62 mm.
+Średnica kanałów dostępu wynosi 6,4 mm. Użyj łbów mieszczących się
+w tych kanałach. Nakrętki włóż od wnętrza przed zamknięciem korpusu.
+
+Najpierw przymierz nośnik do mechanizmu i adaptera. Następnie zamontuj
+płytkę na dystansach, uporządkuj przewody, załóż korpus i maskę.
+Podział korpus/nośnik ma luz 0,3 mm. Dokręcaj równomiernie.
+
+DRUK I PRZYMIARKA
+
+Pliki -PRINT są w milimetrach i mają orientację początkową do druku.
+Nie zmniejszaj skali całej obudowy: straci zgodność z mechanizmem.
+
+Nośnik: około 198 × 187 × 24 mm, dolną płaszczyzną na stole.
+Korpus: 202 × 99,7 × 192 mm w orientacji do druku, otworem od strony
+maski na stole. W tej orientacji tył zamyka się ku górze wydruku.
+Maska: około 188 × 109 × 25,7 mm, przednią płaszczyzną na stole.
+Sprawdzian: około 180 × 89 × 3 mm.
+
+Nominalny odsuw wewnętrznej powierzchni korpusu w przekrojach to
+3,6 mm; miejscowo są grubsze żebra pod mocowania. Nie jest to pomiar
+minimalnej grubości w każdej orientacji powierzchni.
+Punkt startowy: PETG, warstwa 0,2 mm, 4–5 obrysów, 25–35% wypełnienia.
+Przejrzyj warstwy w slicerze, szczególnie zamknięcie obłego tyłu,
+wewnętrzne żebra, kanały śrub i podcięcia przy powiekach. Zastosuj
+lokalne podpory tam, gdzie wymaga ich drukarka, oraz brim w razie
+potrzeby. Nie wykonano jeszcze fizycznego wydruku.
+
+Sprawdzian jest fragmentem przodu, nie samodzielnym elementem mocującym
+ani dystansem ustawiającym głębokość. Docelowy przód leży w Y=-84 mm,
+około 43,36 mm przed przednią krawędzią nieruchomej ramy. Porównuj
+otwory z oczami w tym położeniu, nie przykładając sprawdzianu do gałek.
+Przed pełnym ruchem powiek sprawdź stopniowo skrajne położenia
+w aplikacji, dostęp kamery oraz przebieg przewodów.
+
+SPRAWDZENIE CYFROWE
+
+Ponownie wczytane STL mają zamknięte siatki, spójne ściany, dodatnią
+objętość i po jednej połączonej bryle. Trzy części obudowy nie przecinają
+się wzajemnie ani z 20 sprawdzonymi częściami oryginalnego mechanizmu
+w odtworzonej pozycji referencyjnej. Sprawdzono też zgodność czterech
+pól mocowania ramy, wolne miejsce na płytkę i brak przecięć z adapterem.
+
+Pozycję odniesienia odtworzono wcześniej z metadanych source_offset
+oryginalnego 3MF, które zachowują nazwy źródeł ε3.1. To sprawdzenie
+statyczne, nie pełna symulacja ruchu. Korpusy serw, śruby, złącza,
+przewody i zmodyfikowana kamera wymagają sprawdzenia na urządzeniu.
+Nie wykonano testu obciążenia ani stateczności zestawu na statywie.
+Szczegółowe wyniki: verification.json.
+
+ŹRÓDŁA I LICENCJA
+
+Model: ../build_head_v5.py. Podglądy: ../render_head_v5.py i cad_preview.py.
+Generator korzysta z geometrii i danych V4/V2 oraz oryginalnej ramy
+zapisanych w katalogu projektu. W ZIP kopie tych danych są w source-inputs.
+Generator wymaga Python, numpy, manifold3d, trimesh i shapely; podgląd
+dodatkowo Pillow i czcionek Segoe UI z Windows. Bibliotek nie dołączono.
+Do druku wystarczają pliki -PRINT.stl.
+Podglądy PNG powstały z rzeczywistych siatek. Kolory i źrenice są
+poglądowe. OpenSCAD i slicer nie były uruchamiane.
+
+Oryginalny EyeMech: Will Cogley / NMRobotics, CC BY-NC-SA 4.0.
+Obudowa jest adaptacją uwzględniającą geometrię tego projektu,
+udostępnioną na tych samych warunkach. Licencja: references/License.txt.

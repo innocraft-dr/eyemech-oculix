@@ -1,0 +1,35 @@
+EyeMech ε3.2 / Genesis Thulium 350D — AKTUALNA WERSJA V2
+Data: 2026-10-15
+
+AKTUALIZACJA OBUDOWY 2026-10-16: zaokrąglona głowa V5 w head-v5.
+Instrukcja obudowy: head-v5/INSTRUKCJA.txt.
+Podgląd rzeczywistego modelu: head-v5/head-v5-cad.png.
+V5 zmienia korpus, maskę i nośnik; zachowuje mocowanie mechanizmu
+oraz adapter V2 opisany poniżej. Starsze wersje pozostają archiwalne.
+
+Instrukcja: v2/PRZECZYTAJ-PRZED-DRUKIEM.txt
+Pliki do przymiarki: v2/*.stl
+Archiwalna inspiracja głowy: head-concept-v2.png (zastąpiona modelem V3).
+Źródło geometrii adaptera: build_adapter_v2.py
+Podgląd złożenia: adapter-concept.scad oraz v2/adapter-assembly-v2.png
+
+Adapter wykorzystuje CZTERY PIONOWE OTWORY w podstawie oryginalnego modelu.
+Zmierzono: Ø4,500 mm, rozstaw 47,000 × 57,214 mm, grubość lokalna 4,800 mm.
+Rama w plikach MG90s A i B jest identyczna. Szczeliny zatrzasków otrzymały wybrania.
+
+Genesis potwierdza gwint 3/8 cala i dołączoną przejściówkę na 5/8 cala.
+5/8 cala = 15,875 mm. Producent nie podaje na stronie skoku/profilu gwintu.
+Gniazdo V2 jest GŁADKIE: Ø16,3 mm, głębokość 12 mm. Mieści metalową
+przejściówkę użytkownika, która zachowuje właściwy gwint wewnętrzny 3/8 cala.
+Przejściówkę przytrzymują dolna warga 3 mm, dociski M3 i pierścień dystansowy.
+Zgłoszone 6 mm to długość gwintu; całkowita wysokość i kołnierz nie są ustalone.
+Pierścień 6 mm jest próbny. Głębsze gniazdo nie zwiększa długości zazębienia gwintu.
+
+Cztery STL przeszły kontrolę zamknięcia, orientacji i spójności siatek.
+Adapter nie przecina nieruchomej ramy. Nie sprawdzono jeszcze pełnego ruchu,
+wytrzymałości ani stateczności zestawu. Najpierw wydrukuj sprawdzian otworów.
+Podgląd OpenSCAD importuje STL; samego OpenSCAD tutaj nie uruchamiano.
+
+Poprzednia koncepcja pozostaje w adapter-concept-v1.scad i ZALOZENIA-v1.txt.
+Oryginalny EyeMech: Will Cogley / NMRobotics, CC BY-NC-SA 4.0.
+Informacje o pochodzeniu i licencji: v2/PRZECZYTAJ-PRZED-DRUKIEM.txt.

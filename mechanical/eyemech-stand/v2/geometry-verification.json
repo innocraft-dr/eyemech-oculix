@@ -1,0 +1,273 @@
+{
+  "source_directory": "3D Prints",
+  "source_files": [
+    "EyeMech ε3.2 MG90s - A.3mf",
+    "EyeMech ε3.2 MG90s - B.3mf"
+  ],
+  "object_id": 17,
+  "units": "mm",
+  "frame_size": [
+    145.4000092,
+    95.0,
+    15.8910017
+  ],
+  "A_B_identical_vertices": true,
+  "A_B_identical_triangles": true,
+  "bottom_holes": [
+    {
+      "center": [
+        -23.500007594896537,
+        -35.464050433987026,
+        -7.94550085
+      ],
+      "diameter": 4.499979225460515,
+      "max_circle_residual": 0.0005049394836764698,
+      "vertices": 148
+    },
+    {
+      "center": [
+        -23.500007937839015,
+        21.750001427016397,
+        -7.94550085
+      ],
+      "diameter": 4.499985870213497,
+      "max_circle_residual": 0.0005077887200575226,
+      "vertices": 146
+    },
+    {
+      "center": [
+        23.500007594896534,
+        -35.464050433987026,
+        -7.94550085
+      ],
+      "diameter": 4.499979225460414,
+      "max_circle_residual": 0.0005049394836289522,
+      "vertices": 148
+    },
+    {
+      "center": [
+        23.50000793783899,
+        21.7500014270164,
+        -7.94550085
+      ],
+      "diameter": 4.499985870213599,
+      "max_circle_residual": 0.0005077887201307973,
+      "vertices": 146
+    }
+  ],
+  "side_holes": [
+    {
+      "center": [
+        -72.7000046,
+        -24.68333435402828,
+        -4.045384181786275
+      ],
+      "diameter": 4.600000405897764,
+      "max_circle_residual": 8.026595147647697e-06,
+      "vertices": 144
+    },
+    {
+      "center": [
+        -72.7000046,
+        -7.866667385005336,
+        -4.045384181784692
+      ],
+      "diameter": 4.599999851804234,
+      "max_circle_residual": 8.249906263912976e-06,
+      "vertices": 144
+    },
+    {
+      "center": [
+        -72.7000046,
+        8.949998791217869,
+        -4.045384181784986
+      ],
+      "diameter": 4.600000215068852,
+      "max_circle_residual": 8.454844631522462e-06,
+      "vertices": 144
+    },
+    {
+      "center": [
+        72.7000046,
+        -24.683334354028283,
+        -4.0453841817862894
+      ],
+      "diameter": 4.600000405897764,
+      "max_circle_residual": 8.026595136101378e-06,
+      "vertices": 144
+    },
+    {
+      "center": [
+        72.7000046,
+        -7.8666673850053375,
+        -4.045384181784686
+      ],
+      "diameter": 4.599999851804221,
+      "max_circle_residual": 8.24990625636346e-06,
+      "vertices": 144
+    },
+    {
+      "center": [
+        72.7000046,
+        8.949998791217872,
+        -4.045384181784986
+      ],
+      "diameter": 4.600000215068852,
+      "max_circle_residual": 8.454844634631087e-06,
+      "vertices": 144
+    }
+  ],
+  "bottom_pattern_pitch": [
+    47.000015875678,
+    57.214051861003426
+  ],
+  "pattern_center_in_centered_mesh": [
+    -7.105427357601002e-15,
+    -6.857024503485313,
+    -7.94550085
+  ],
+  "plate_thickness_at_holes": [
+    4.800231930000001,
+    4.800231930000001,
+    4.800231930000001,
+    4.800231930000001
+  ],
+  "bottom_holes_from_min_X_min_Y": [
+    [
+      49.19999700510346,
+      12.035949566012974
+    ],
+    [
+      49.199996662160984,
+      69.2500014270164
+    ],
+    [
+      96.20001219489653,
+      12.035949566012974
+    ],
+    [
+      96.20001253783899,
+      69.2500014270164
+    ]
+  ],
+  "reference_frame_watertight": true,
+  "post_contact_annulus_supported_fraction": [
+    0.9999983014567703,
+    0.8367644766215058,
+    0.9999983014567708,
+    0.9999982931576674
+  ],
+  "snap_slot_keepouts": [
+    {
+      "removed_mm3": 241.51459815619438,
+      "clearance_mm": 0.4,
+      "depth_mm": 12
+    },
+    {
+      "removed_mm3": 11.840848499063428,
+      "clearance_mm": 0.4,
+      "depth_mm": 12
+    },
+    {
+      "removed_mm3": 11.840848499063501,
+      "clearance_mm": 0.4,
+      "depth_mm": 12
+    }
+  ],
+  "exports": [
+    {
+      "file": "adapter-spider-v2-FIT-PROTOTYPE.stl",
+      "watertight": true,
+      "one_body": true,
+      "volume_mm3": 26348.918665671124,
+      "bounds_mm": [
+        [
+          -30.50000762939453,
+          -35.607025146484375,
+          0.0
+        ],
+        [
+          30.50000762939453,
+          35.607025146484375,
+          28.0
+        ]
+      ],
+      "triangles": 8282
+    },
+    {
+      "file": "base-hole-gauge-v2.stl",
+      "watertight": true,
+      "one_body": true,
+      "volume_mm3": 6049.886958402848,
+      "bounds_mm": [
+        [
+          -31.0,
+          -37.0,
+          0.0
+        ],
+        [
+          31.0,
+          37.0,
+          2.0
+        ]
+      ],
+      "triangles": 1780
+    },
+    {
+      "file": "socket-12mm-FIT-PROTOTYPE.stl",
+      "watertight": true,
+      "one_body": true,
+      "volume_mm3": 16567.38210243768,
+      "bounds_mm": [
+        [
+          -21.0,
+          -21.0,
+          0.0
+        ],
+        [
+          21.0,
+          21.0,
+          15.0
+        ]
+      ],
+      "triangles": 4288
+    },
+    {
+      "file": "core-spacer-6mm-FIT-PROTOTYPE.stl",
+      "watertight": true,
+      "one_body": true,
+      "volume_mm3": 700.5617017550339,
+      "bounds_mm": [
+        [
+          -7.949999809265137,
+          -7.949999809265137,
+          0.0
+        ],
+        [
+          7.949999809265137,
+          7.949999809265137,
+          6.0
+        ]
+      ],
+      "triangles": 768
+    }
+  ],
+  "metal_core": {
+    "provided_by_user": "existing Genesis 3/8 to 5/8 reducer",
+    "nominal_outer_diameter_mm": 15.875,
+    "reported_thread_length_mm": 6,
+    "pocket_diameter_mm": 16.3,
+    "pocket_depth_mm": 12,
+    "spacer_height_trial_mm": 6,
+    "overall_height_and_flange_not_measured": true
+  },
+  "reference_manifold_status": "Error.NoError",
+  "fixed_frame_adapter_overlap_mm3": 1.4510208017222935e-15,
+  "limits": [
+    "Not a full mechanism motion-envelope check.",
+    "No strength or stand stability test.",
+    "Socket and spacer need a physical fit check: total metal core height/flange unconfirmed.",
+    "Bare 3/8 stand stud must reach the metal insert above the 3 mm retaining lip.",
+    "Printed parts require physical fit check."
+  ]
+}
