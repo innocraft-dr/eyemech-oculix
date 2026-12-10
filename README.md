@@ -699,4 +699,10 @@ nie są częścią paczki wdrożeniowej.
 
 ## Modele mechaniczne
 
-Modele STL, skrypty CAD i instrukcje druku są w `mechanical/eyemech-stand/`. Oznaczenie autora i licencję geometrii EyeMech zawierają instrukcje oraz plik `references/License.txt`. Skrypty odtwarzające geometrię z oryginalnych plików 3MF oczekują ich w podfolderze `3D Prints` obok skryptów.
+W projekcie Oculix wykorzystaliśmy modele mechanizmu oczu **EyeMech ε3.2**, którego autorem jest **Will Cogley / NMRobotics**. Autor udostępnia modele na licencji **CC BY-NC-SA 4.0**. [Oryginalny projekt EyeMech](https://github.com/will-cogley/EyeMech_Epsilon) · [Informacja licencyjna autora](mechanical/eyemech-stand/references/License.txt)
+
+Na podstawie geometrii EyeMech opracowaliśmy obudowę głowy i adapter do statywu. Te adaptacje udostępniamy na tej samej licencji. Modele można drukować i modyfikować do celów niekomercyjnych. Udostępniając je dalej, podaj autora oryginału, dołącz odnośnik do licencji i opisz wprowadzone zmiany. Własne adaptacje udostępniaj na tych samych warunkach. [Warunki licencji po polsku](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pl)
+
+Oprogramowanie sterujące Oculix na Raspberry Pi opracował samodzielnie nasz zespół. Powyższa informacja licencyjna dotyczy modeli mechanicznych EyeMech i ich adaptacji.
+
+Modele STL, skrypty CAD i instrukcje druku są w [katalogu modeli mechanicznych](mechanical/eyemech-stand/). Skrypty odtwarzające geometrię z oryginalnych plików 3MF oczekują ich w podfolderze `3D Prints` obok skryptów.
